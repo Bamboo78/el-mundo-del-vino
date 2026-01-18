@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:convert';
+import 'package:crypto/crypto.dart';
 import '../main.dart';
 
 class FelicidadesPage extends StatefulWidget {
@@ -11,6 +15,60 @@ class FelicidadesPage extends StatefulWidget {
 
 class _FelicidadesPageState extends State<FelicidadesPage> {
   bool isMusicPlaying = false;
+  String? userEmail;
+  String? certificateCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCertificateCode();
+  }
+
+  Future<void> _loadCertificateCode() async {
+    final prefs = await SharedPreferences.getInstance();
+    final email = prefs.getString('user_email');
+    if (email != null) {
+      setState(() {
+        userEmail = email;
+        certificateCode = _generateCertificateCode(email);
+      });
+    }
+  }
+
+  String _generateCertificateCode(String email) {
+    const secret = 'mi_secret_certificate_2025';
+    const charset = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    final normalized = email.trim().toLowerCase();
+    final hmac = Hmac(sha256, utf8.encode(secret));
+    final digest = hmac.convert(utf8.encode(normalized)).bytes;
+    
+    final buffer = StringBuffer();
+    for (int i = 0; i < 3; i++) {
+      final idx = digest[i] % charset.length;
+      buffer.write(charset[idx]);
+    }
+    buffer.write('-');
+    for (int i = 3; i < 6; i++) {
+      final idx = digest[i] % charset.length;
+      buffer.write(charset[idx]);
+    }
+    return buffer.toString();
+  }
+
+  Future<void> _copyCertificateCode() async {
+    if (certificateCode != null) {
+      await Clipboard.setData(ClipboardData(text: certificateCode!));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Código copiado: $certificateCode'),
+            backgroundColor: Colors.green,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
+  }
 
   void _toggleMusic() {
     setState(() {
@@ -435,7 +493,118 @@ class _FelicidadesPageState extends State<FelicidadesPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 20),
+                  
+                  // Código de Certificación
+                  if (certificateCode != null) ...[
+                    Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Colors.orange, Colors.purple],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      padding: const EdgeInsets.all(3),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: _getBackgroundColor(),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
+                        child: Column(
+                          children: [
+                            const Icon(
+                              Icons.emoji_events,
+                              size: 48,
+                              color: Colors.amber,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              '¡CERTIFICADO DE FINALIZACIÓN!',
+                              style: TextStyle(
+                                color: _getTextColor(),
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 20),
+                            Container(
+                              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+                              decoration: BoxDecoration(
+                                color: globalThemeNotifier.value ? Colors.grey[900] : Colors.grey[100],
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                certificateCode!,
+                                style: TextStyle(
+                                  color: _getTextColor(),
+                                  fontSize: 32,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 4,
+                                  fontFamily: 'monospace',
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [Colors.orange, Colors.purple],
+                                  begin: Alignment.bottomCenter,
+                                  end: Alignment.topCenter,
+                                ),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              padding: const EdgeInsets.all(2),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: _getBackgroundColor(),
+                                  borderRadius: BorderRadius.circular(9),
+                                ),
+                                child: ElevatedButton.icon(
+                                  onPressed: _copyCertificateCode,
+                                  icon: Icon(Icons.copy, color: _getTextColor(), size: 20),
+                                  label: Text(
+                                    'Copiar código',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: _getTextColor(),
+                                    ),
+                                  ),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: _getBackgroundColor(),
+                                    foregroundColor: _getTextColor(),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(9),
+                                    ),
+                                    elevation: 0,
+                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              'Este código certifica que has completado\ntodos los temas y la prueba final',
+                              style: TextStyle(
+                                color: _getTextColor().withOpacity(0.7),
+                                fontSize: 12,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 30),
+                  ],
+                  
                   Text(
                   'Has completado exitosamente la Última Prueba de My Secret Wine. \n\nAhora puedes contactarnos para obtener más información o resolver cualquier consulta.',
                   style: TextStyle(

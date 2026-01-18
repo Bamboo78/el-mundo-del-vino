@@ -1425,7 +1425,12 @@ class _HomePageState extends State<HomePage> { // Estado de la página principal
                                                                 ElevatedButton(
                                                               onPressed:
                                                                   isButtonEnabled
-                                                                      ? () {
+                                                                      ? () async {
+                                                                          // Guardar el email del usuario
+                                                                          final prefs = await SharedPreferences.getInstance();
+                                                                          await prefs.setString('user_email', emailController.text);
+                                                                          
+                                                                          if (!context.mounted) return;
                                                                           Navigator
                                                                               .push(
                                                                             context,

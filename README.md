@@ -4,15 +4,15 @@
 
 ## ✨ Características Principales
 
-- � **Curso Estructurado**: 22 temas educativos que cubren historia, viticultura, elaboración, tipos de vino, cata y maridaje.
+- � **Curso Estructurado**: 21 temas educativos que cubren historia, viticultura, elaboración, tipos de vino, cata y maridaje.
 - � **Progresión Gamificada**: Desbloquea nuevos temas a medida que apruebas los tests de cada lección.
 - 🧠 **Aprendizaje Interactivo**: Contenido teórico enriquecido con fichas de repaso y curiosidades.
 - 📝 **Evaluación Continua**: Tests al final de cada tema para asegurar la comprensión.
-- 🏆 **Prueba Final**: Un desafío integral en el tema 22 para demostrar todo lo aprendido.
-- 🥂 **Recompensa Exclusiva**: Desbloquea una "Cata Guiada Final" al superar el curso.
+- 🏆 **Prueba Final**: Un desafío integral al aprobar los 21 temas para demostrar todo lo aprendido.
+- 🥂 **Recompensa Exclusiva**: Desbloquea una "Cata Guiada Final" al superar la Prueba Final.
 - 🎵 **Experiencia Inmersiva**: Música de fondo relajante para acompañar tu lectura.
 - 🎨 **Personalización**: Modo claro y oscuro, y control de música.
-- 📊 **Seguimiento de Progreso**: Visualiza tus avances con indicadores de copas de vino (vacía, media, llena).
+- 📊 **Seguimiento de Progreso**: Visualiza tus avances con indicadores de copas de vino.
 
 ## 📚 Contenido del Curso
 
@@ -39,9 +39,9 @@ El temario está diseñado para llevarte de principiante a experto:
 19. **Cómo elegir el vino**: Consejos de compra.
 20. **Vinos del futuro**: Sostenibilidad y tecnología.
 21. **Cómo crear tu bodega en casa**: Tu colección personal.
-22. **Última prueba**: Demuestra lo aprendido.
+**Última prueba**: Demuestra lo aprendido.
 
-## � Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 - **Flutter & Dart**: Framework principal para desarrollo multiplataforma.
 - **audioplayers**: Reproducción de música de fondo ambiental.
@@ -49,33 +49,7 @@ El temario está diseñado para llevarte de principiante a experto:
 - **google_fonts**: Tipografía elegante para una mejor experiencia de lectura.
 - **flutter_svg**: Renderizado de gráficos vectoriales de alta calidad.
 
-## 📱 Instalación y Ejecución
-
-1. **Clona el repositorio**
-
-   ```bash
-   git clone <tu-repositorio>
-   cd my_secret_wine
-   ```
-
-2. **Instala las dependencias**
-
-   ```bash
-   flutter pub get
-   ```
-
-3. **Ejecuta la aplicación**
-
-   ```bash
-   flutter run
-   ```
-
-## �️ Comandos de Desarrollo
-
-- `flutter run`: Ejecutar en modo debug.
-- `flutter build apk --release`: Generar instalable para Android.
-
-## � Autenticación y Acceso
+## Autenticación y Acceso
 
 La aplicación cuenta con un sistema de acceso exclusivo mediante un código único vinculado al correo electrónico del usuario.
 
@@ -93,20 +67,104 @@ El código se genera utilizando un hash **HMAC-SHA256**:
 - **Entrada**: Email normalizado (minúsculas y sin espacios).
 - **Salida**: Una cadena alfanumérica de 6 caracteres.
 
-Este mecanismo asegura que cada usuario tenga una clave única y personal para acceder al contenido del curso.
+#### Proceso detallado de generación
 
-Si quieres generar un código nuevo:
+1. **Normalización del email**:
+   - Se elimina espacios en blanco con `.trim()`
+   - Se convierte a minúsculas con `.toLowerCase()`
+   - Ejemplo: `Usuario@Email.com` → `usuario@email.com`
 
-1. Abre el archivo `generate_code.dart`.
+2. **Generación del HMAC**:
+   - Se crea un HMAC usando SHA-256 como función hash
+   - Se usa el secreto `mi_secret_v1_2025` como clave
+   - Se procesa el email normalizado como mensaje
+   - Resultado: Array de bytes del hash
 
-2. Escribe en la terminal:
+3. **Conversión a código alfanumérico**:
+   - Se usa el conjunto de caracteres: `A-Z`, `a-z`, `0-9` (62 caracteres)
+   - Se toman los primeros 6 bytes del hash
+   - Cada byte se convierte mediante módulo 62 en un índice del charset
+   - Se construye una cadena de 6 caracteres
+
+4. **Ejemplo**:
+
+   ```text
+   Email:     usuario@email.com
+   Hash:      [147, 23, 198, 54, 89, 12, ...]
+   Índices:   [147%62=23, 23%62=23, 198%62=12, ...]
+   Código:    Xx4fN2
+   ```
+
+Este mecanismo asegura que:
+
+- ✅ Cada email genera siempre el mismo código (determinista)
+- ✅ Códigos únicos para cada usuario
+- ✅ No se pueden predecir códigos sin conocer el secreto
+- ✅ Validación local sin necesidad de servidor
+
+### Código de Certificación
+
+Al completar todos los temas y aprobar la última prueba, se genera un **código de certificado único** que demuestra que has finalizado exitosamente el curso.
+
+#### Características del certificado
+
+- **Formato**: ABC-XYZ (3-3 caracteres en mayúsculas y números)
+- **Único**: Cada email genera un código de certificado diferente
+- **Verificable**: Puedes comprobar la autenticidad del certificado
+- **Ubicación**: Se muestra en la página de felicitaciones (Cata Final)
+- **Funciones**: Copiar al portapapeles para compartir o guardar
+
+Este código certifica oficialmente tu logro y puede usarse para:
+- Demostrar la finalización del curso
+- Acceder a contenido exclusivo futuro
+- Obtener beneficios en la comunidad My Secret Wine
+
+### Generar códigos (acceso y certificación)
+
+Existen dos implementaciones del generador disponibles:
+
+#### Opción 1: Dart (Recomendado)
+
+1. Abre el archivo [`generate_code.dart`](generate_code.dart).
+
+2. **Solo código de acceso:**
 
    ```bash
    dart run generate_code.dart "tu@email.com"
    ```
 
-3. Cambia `tu@email.com` por el tuyo y pulsa enter.
+3. **Con código de certificado:**
 
+   ```bash
+   dart run generate_code.dart "tu@email.com" --certificate
+   ```
+
+4. El script mostrará:
+
+   ```text
+   ------------------------------------------------
+   Email:            tu@email.com
+   Código acceso:    Abc123
+   Certificado:      ABC-XYZ
+   ------------------------------------------------
+   ```
+
+#### Opción 2: Java
+
+Para entornos Java o si prefieres usar esta alternativa:
+
+1. Consulta la documentación completa en [`JAVA_GENERATOR.md`](JAVA_GENERATOR.md)
+
+2. Compila y ejecuta:
+
+   ```bash
+   javac GenerateCode.java
+   java GenerateCode "tu@email.com" --certificate
+   ```
+
+El archivo [`GenerateCode.java`](GenerateCode.java) implementa el mismo algoritmo HMAC-SHA256, garantizando códigos idénticos para el mismo email en ambas versiones.
+
+> **Nota**: Ambas implementaciones generan exactamente los mismos códigos para facilitar la integración en diferentes entornos.
 
 ## �📄 Licencia
 
