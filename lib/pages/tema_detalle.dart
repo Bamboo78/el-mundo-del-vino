@@ -447,21 +447,37 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
                               borderRadius: BorderRadius.circular(8),
                             ),
                             elevation: 0,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
                           ),
-                          child: Text(
-                            testPassed
-                                ? 'Test aprobado'
-                                : (testAttempts >= 2
-                                    ? 'Intentos agotados'
-                                    : (testAttempted
-                                        ? 'Vuelve a intentarlo!'
-                                        : 'Demuestra lo que sabes!')),
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: _getTextColor(),
-                            ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  testAttempts >= 2
+                                      ? 'Intentos agotados'
+                                      : (testPassed
+                                          ? 'Mejora tu resultado'
+                                          : (testAttempted
+                                              ? 'Vuelve a intentarlo!'
+                                              : 'Demuestra lo que sabes!')),
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: _getTextColor(),
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                              Text(
+                                '$testAttempts de 2',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: _getTextColor().withValues(alpha: 0.7),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -542,7 +558,9 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
       case _FichaTipo.foto:
         return ClipRRect(
           borderRadius: BorderRadius.circular(10),
-          child: SizedBox.expand(
+          child: SizedBox(
+            width: double.infinity,
+            height: double.infinity,
             child: Image.asset(
               _fotoAssetPathForTema(),
               fit: BoxFit.cover,
@@ -601,7 +619,6 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
   Widget _buildFichaTema(FichaTema ficha, int index, int fichaIndexWithinTema) { // Construir la ficha interactiva
     final tipo = _fichaTipoFromIndex(fichaIndexWithinTema);
     bool estaVolteada = fichasVolteadas.contains(index);
-    const double fichaFixedHeight = 180;
 
     if (!fichaControllers.containsKey(index)) {
       fichaControllers[index] = AnimationController(
@@ -611,11 +628,11 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
     }
 
     final AnimationController controller = fichaControllers[index]!;
-    // Ajuste fino: giro un poco más suave.
-    controller.duration = const Duration(milliseconds: 1000);
+    // Ajuste fino: giro suave con desaceleración lenta al final.
+    controller.duration = const Duration(milliseconds: 1500);
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8),
+      margin: const EdgeInsets.only(top: 16, bottom: 16, left: 8, right: 8),
       child: GestureDetector(
         onTap: () async {
           setState(() {
@@ -634,20 +651,21 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
           }
         },
         child: SizedBox(
-          height: fichaFixedHeight,
+          height: 250,
           child: AnimatedBuilder(
             animation: controller,
             builder: (context, child) {
-              // Usar curva suave para la animación
+              // Usar curva suave con desaceleración gradual al final
               final animationValue =
-                  Curves.easeInOutCubic.transform(controller.value);
+                  Curves.fastOutSlowIn.transform(controller.value);
+              final rotationAngle = animationValue * math.pi;
               final isShowingFront = animationValue < 0.5;
 
               return Transform(
                 alignment: Alignment.center,
                 transform: Matrix4.identity()
                   ..setEntry(3, 2, 0.001) // Perspectiva
-                  ..rotateY(animationValue * math.pi),
+                  ..rotateY(rotationAngle),
                 child: Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -691,6 +709,7 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
                             child: _buildRespuestaWidget(
                               _backTextForFicha(
                                   tipo, fichaIndexWithinTema, ficha.reverso),
+                              tipo,
                             ),
                           ),
                   ),
@@ -745,21 +764,24 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
     return fallbackFromTemaTitle();
   }
 
-  Widget _buildRespuestaWidget(String respuesta) { // Contenedor del reverso de la ficha
+  Widget _buildRespuestaWidget(String respuesta, _FichaTipo tipo) { // Contenedor del reverso de la ficha
+    final bool esFichaFoto = tipo == _FichaTipo.foto;
     return Container(
       key: const ValueKey('respuesta'),
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      alignment: Alignment.center,
-      child: Text(
-        respuesta,
-        style: TextStyle(
-          color: globalThemeNotifier.value ? Colors.black : Colors.white,
-          fontWeight: FontWeight.w600,
-          fontSize: 14,
-          height: 1.4,
+      padding: const EdgeInsets.all(16),
+      alignment: esFichaFoto ? Alignment.center : Alignment.centerLeft,
+      child: SingleChildScrollView(
+        child: Text(
+          respuesta,
+          style: TextStyle(
+            color: globalThemeNotifier.value ? Colors.black : Colors.white,
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
+            height: 1.4,
+          ),
+          textAlign: esFichaFoto ? TextAlign.center : TextAlign.left,
         ),
-        textAlign: TextAlign.center,
       ),
     );
   }
@@ -776,14 +798,17 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
           widgets.add(const SizedBox(height: 24));
         }
         widgets.add(
-          Text(
-            item,
-            style: TextStyle(
-              color: _getTextColor(),
-              fontSize: 16,
-              height: 1.6,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Text(
+              item,
+              style: TextStyle(
+                color: _getTextColor(),
+                fontSize: 16,
+                height: 1.6,
+              ),
+              textAlign: TextAlign.left,
             ),
-            textAlign: TextAlign.left,
           ),
         );
       } else if (item is FichaTema) {
@@ -833,14 +858,6 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
 
   void _mostrarPractica() { // Iniciar test después de verificar restricciones
     
-    if (testPassed) {
-      _mostrarMensajeTestRestringido(
-        titulo: 'Test ya aprobado',
-        mensaje:
-            'Ya finalizaste este tema.\nPuedes volver al temario y continuar aprendiendo.',
-      );
-      return;
-    }
     if (testAttempts >= 2) {
       _mostrarMensajeTestRestringido(
         titulo: 'Intentos agotados',
@@ -1022,28 +1039,26 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
                         ),
                       ],
                     ),
-                    const SizedBox(height: 30),
-                    Expanded(
-                      // Pregunta sin fondo
-                      flex: 2,
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              pregunta.pregunta,
-                              style: TextStyle(
-                                color: _getTextColor(),
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              textAlign: TextAlign.center,
+                    const SizedBox(height: 20),
+                    // Pregunta sin fondo
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            pregunta.pregunta,
+                            style: TextStyle(
+                              color: _getTextColor(),
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
                             ),
-                            const SizedBox(height: 20),
-                            // Barra de tiempo (30 segundos)
-                            Container(
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 20),
+                          // Barra de tiempo (30 segundos)
+                          Container(
                               width: double.infinity,
                               height: 16,
                               decoration: BoxDecoration(
@@ -1078,11 +1093,9 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
                           ],
                         ),
                       ),
-                    ),
                     const SizedBox(height: 20),
                     Expanded(
                       // Opciones de respuesta a, b, c, d
-                      flex: 3,
                       child: ListView.builder(
                         itemCount: pregunta.opciones.length,
                         itemBuilder: (context, index) {
@@ -1405,7 +1418,7 @@ class _TemaDetallePageState extends State<TemaDetallePage> // Estado de la pági
     // Actualizar el estado local para que el botón cambie inmediatamente
     setState(() {
       testAttempts = newAttempts;
-      testPassed = testPassed || testPasado;
+      testPassed = testPasado;
       testAttempted = testAttempts > 0 && !testPassed;
     });
 

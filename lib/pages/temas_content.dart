@@ -21,7 +21,6 @@ class TemasData {
   static final Map<int, TemaContent> temas = {
     1: TemaContent(
       contenido: [
-     
         '''Introducción: Del origen mítico al brindis moderno
 
 Desde las antiguas civilizaciones hasta nuestros días, el vino ha sido mucho más que una simple bebida. Es un símbolo que ha trascendido épocas, culturas y creencias, ocupando un lugar privilegiado tanto en los banquetes de reyes como en la mesa cotidiana.
@@ -34,7 +33,6 @@ La historia del vino no se mide solo en años, sino en transformación: de uvas 
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-     
         '''Curiosidades que despiertan la pasión por el vino 
 
 •	Los egipcios y el vino: Ya en el año 3000 a.C., los antiguos egipcios producían vino tinto, que reservaban para las clases altas. Los jeroglíficos en tumbas muestran procesos de prensado, fermentación y almacenamiento. Lo usaban tanto en banquetes como en rituales religiosos, asociándolo con la vida eterna.
@@ -43,19 +41,21 @@ La historia del vino no se mide solo en años, sino en transformación: de uvas 
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Air on the G String” de Johann Sebastian Bach.\n🍷 Vino sugerido: Un tinto joven (preferentemente Tempranillo o Garnacha). \n🍽 Maridaje recomendado: Pan artesanal y queso suave (Brie o Camembert joven).',
+          reverso: '🎶 Música sugerida: “Air on the G String” de Johann Sebastian Bach.\n\n🍷 Vino sugerido: Un tinto joven (preferentemente Tempranillo o Garnacha).\n\n🍽 Maridaje recomendado: Pan artesanal y queso suave (Brie o Camembert joven).',
         ),
-     
         '''Enseñanza práctica: La evolución del vino en tres etapas clave
 
 • Mesopotamia: El inicio del cultivo de la vid
+
 En torno al año 6000 a.C., en las zonas que hoy corresponden a Georgia, Armenia e Irán, ya se cultivaban uvas silvestres. Los pueblos mesopotámicos fueron pioneros en el cultivo controlado de la vid y probablemente los primeros en observar el proceso natural de fermentación. El vino, en esta etapa, era reservado para las élites y las ofrendas a los dioses.
 
 • Grecia y Roma: El culto al vino y su expansión
+
 Los griegos no solo adoraban a Dionisio; también fueron grandes comerciantes y exportadores de vino por el Mediterráneo. Introdujeron el uso de ánforas y técnicas de mezcla con agua y especias.
 Los romanos heredaron este amor por el vino y lo convirtieron en un símbolo de civilización. Fundaron viñedos en todo el Imperio, adaptando las variedades de uva a los diferentes climas y suelos. Con ellos, el vino dejó de ser un producto exclusivo y se convirtió en parte del día a día de todas las clases sociales.
 
 • Edad Media: El vino y los monasterios como guardianes del saber
+
 Tras la caída del Imperio Romano, fueron los monasterios cristianos los que preservaron el conocimiento vinícola. Los monjes no solo elaboraban vino para uso litúrgico, sino que mejoraron técnicas de cultivo, selección de cepas y envejecimiento. En regiones como Borgoña y Champaña (Francia), los monasterios sentaron las bases de lo que hoy conocemos como enología moderna.
 ''',
         FichaTema(
@@ -71,7 +71,6 @@ Tras la caída del Imperio Romano, fueron los monasterios cristianos los que pre
     ),
     2: TemaContent(
       contenido: [
-     
         '''Todo vino nace de una planta resistente, sabia y generosa: la vid.
 
 La historia del vino no podría escribirse sin su protagonista principal: la vid (Vitis vinifera). Esta planta milenaria ha acompañado a la humanidad desde tiempos ancestrales, dando fruto a una de las bebidas más antiguas y culturalmente ricas de la historia: el vino.
@@ -89,7 +88,6 @@ Comprender la vid es el primer paso para entender el vino. La cepa, sus raíces,
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-     
         '''Curiosidades de la vid. Una sola vid puede vivir más de 100 años…
 
 Así es. Aunque su producción máxima se da en los primeros 25 a 40 años, una vid puede vivir más de un siglo. Algunas cepas, especialmente en regiones tradicionales como Europa, aún producen uvas de calidad a los 80 o 90 años. A estas se las conoce como "viñas viejas", y suelen dar vinos más complejos y concentrados.
@@ -108,14 +106,14 @@ Cada cepa es una pequeña exploradora que traduce el mundo en sabor.
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Acoustic Sunrise”\n🍷 Vino sugerido: Blanco seco, servido a 9 °C (Sauvignon Blanc o Verdejo)\n🍽 Maridaje sugerido: Mariscos  y ensaladas frescas con frutas, nueces o queso suave.',
-        ),
-     
+          reverso: '🎶 Música sugerida: “Acoustic Sunrise”\n\n🍷 Vino sugerido: Blanco seco, servido a 9°C (Sauvignon Blanc o Verdejo)\n\n🍽 Maridaje sugerido: Mariscos  y ensaladas frescas con frutas, nueces o queso suave.',
+        ), 
         '''Enseñanza práctica. Factores que dan identidad al vino
 
 Para que un vino tenga carácter, tres factores deben alinearse: clima, suelo y variedad.
 
 1. Clima: la maduración de la uva depende del sol
+
 El clima define la cantidad de sol y lluvia que recibe la vid. Esto influye directamente en:
 •	El grado de azúcar (y por lo tanto el nivel de alcohol).
 •	La acidez (más presente en climas fríos).
@@ -126,7 +124,9 @@ Ejemplo práctico:
 •	Clima cálido: Syrah en Australia, mayor cuerpo, frutas maduras, alcohol elevado.
 
 2. Suelo (terroir): el alma del vino
+
 El término francés “terroir” no tiene traducción exacta. Se refiere a la combinación del suelo, clima y trabajo humano en un lugar determinado.
+
 Los suelos pueden ser:
 •	Calcáreos: vinos elegantes, con buena acidez.
 •	Volcánicos: vinos minerales, complejos.
@@ -136,6 +136,7 @@ Los suelos pueden ser:
 El terroir da identidad al vino. Un vino con “expresión de terroir” transmite la historia del lugar donde nació.
 
 3. Variedad: el alma de los aromas y el cuerpo
+
 Cada variedad de uva (o cepa) tiene un perfil único:
 •	Cabernet Sauvignon: estructurado, taninos firmes, aromas a pimiento y frutas negras.
 •	Tempranillo: frutos rojos, cuero, especias.
@@ -146,17 +147,14 @@ La elección de la variedad debe ser adecuada al entorno. De lo contrario, el vi
         FichaTema(
           anverso: 'CONCLUSIÓN',
           reverso: '"Cada racimo es un pequeño milagro que el suelo susurra y el sol escribe.”',
-        ),
-     
+        ),     
         '''Esta frase resume la magia del vino: la unión de naturaleza, tiempo y cuidado humano. Comprender la vid es comprender ese delicado equilibrio entre lo visible y lo invisible, lo técnico y lo emocional. Cada botella que llega a nuestras manos es el resultado de años de trabajo, de escucha atenta a la tierra y de respeto por una planta tan sabia como generosa.
 ''',
       ],
     ),
     3: TemaContent(
       contenido: [
-     
-        '''
-Introducción: Del campo a la copa
+        '''Introducción: Del campo a la copa
 
 El vino es el resultado de un proceso donde la naturaleza y el ser humano se entrelazan en perfecta armonía. Desde la elección de la uva hasta el momento en que el líquido descansa en la copa, cada fase influye en su carácter final.Podemos decir que el vino es una obra de arte líquida, moldeada por decisiones técnicas, intuiciones sensoriales y la paciencia del tiempo.
 
@@ -168,7 +166,6 @@ El objetivo final es simple pero sublime: preservar la esencia de la uva y poten
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-     
         '''Curiosidad: La magia de la fermentación
 
 La fermentación es el corazón del proceso vinícola. En esta etapa ocurre la transformación del mosto (zumo de uva) en vino gracias a la acción de las levaduras naturales o seleccionadas.Estas levaduras, microorganismos invisibles pero poderosos, se alimentan del azúcar presente en la uva y lo transforman en alcohol y dióxido de carbono. Este fenómeno es pura alquimia biológica.
@@ -179,24 +176,26 @@ Dato curioso: En muchas bodegas tradicionales, aún se usa la fermentación espo
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Cello Suite No. 1 in G Major” – J.S. Bach\n🍷 Vino sugerido: Tinto crianza servido a 17 °C.\n🍽 Maridaje: Carnes blancas, aves o pastas con salsa ligera.',
-        ),
-     
+          reverso: '🎶 Música sugerida: “Cello Suite No. 1 in G Major” – J.S. Bach\n\n🍷 Vino sugerido: Tinto crianza servido a 17 °C.\n\n🍽 Maridaje: Carnes blancas, aves o pastas con salsa ligera.',
+        ),  
         '''Enseñanza práctica: Las etapas principales
 
 El proceso de elaboración del vino se puede dividir en cuatro grandes etapas. Cada una requiere precisión, experiencia y una profunda comprensión del equilibrio entre naturaleza y técnica.
 
 1. Vendimia
+
 Es la recolección de las uvas en el punto óptimo de madurez.El momento exacto varía según el clima, la variedad y el estilo de vino deseado.
 •	Vendimia temprana: produce vinos más frescos y con mayor acidez.
 •	Vendimia tardía: da lugar a vinos más dulces y maduros.Una vendimia manual garantiza una selección más cuidadosa del fruto, evitando uvas dañadas que podrían alterar la fermentación.
 
 2. Fermentación
+
 Una vez estrujadas las uvas, el mosto entra en contacto con las levaduras.En los tintos, el mosto fermenta junto a los hollejos (pieles), lo que aporta color y taninos. En los blancos, se separan para preservar la frescura y limpieza aromática.La temperatura se controla cuidadosamente:
 •	Tintos: 25–30 °C
 •	Blancos: 16–20 °CAsí se regula la intensidad aromática y la extracción de componentes.
 
 3. Crianza
+
 La crianza es el reposo controlado del vino tras la fermentación, un periodo en el que el vino evoluciona, se afina y alcanza su equilibrio.Puede realizarse en barricas de madera, depósitos de acero inoxidable, o botella, según el estilo que el enólogo desee conseguir.
 Su objetivo principal es afinar, redondear y complejizar el vino, logrando un equilibrio entre fruta, estructura y aromas terciarios.
 
@@ -215,6 +214,7 @@ Tiempos de crianza: clasificación de los vinos
 En España —y en muchos otros países que siguen el modelo tradicional— los términos Joven, Crianza, Reserva y Gran Reserva no son meros adjetivos comerciales, sino categorías reguladas por los Consejos Reguladores (como la D.O.Ca. Rioja o la D.O. Ribera del Duero).Estas categorías se definen por el tiempo mínimo que el vino pasa en barrica y botella antes de salir al mercado.
 
 Vinos Tintos
+
 •	Joven:No pasa por barrica o lo hace menos de 6 meses.Enfocado en frescura, fruta y vivacidad. Ideal para consumir en su primer o segundo año.
 •	Crianza:Mínimo 24 meses de envejecimiento total, de los cuales al menos 6 meses en barrica (en Rioja, normalmente 12 meses). Equilibrio entre fruta y madera.
 •	Reserva:Mínimo 36 meses de envejecimiento, con al menos 12 meses en barrica. Aromas más complejos: cuero, vainilla, tabaco y especias.
@@ -231,20 +231,19 @@ La crianza no solo transforma el vino: lo educa.Durante su estancia en la barric
  “Cada día en barrica es una conversación silenciosa entre la madera y el vino; el enólogo solo escucha y decide cuándo esa conversación ha terminado.”
 
 4. Embotellado
+
 La última etapa, pero no menos importante.Antes de ser embotellado, el vino se filtra, estabiliza y clarifica, eliminando impurezas.Una vez en la botella, sigue evolucionando lentamente, desarrollando aromas terciarios (cuero, trufa, miel, tabaco) y ganando elegancia con el tiempo.
 ''',
         FichaTema(
           anverso: 'CONCLUSIÓN',
           reverso: '“El vino nace de la tierra, pero se cría en el tiempo.”',
-        ),
-     
+        ),     
         '''El proceso de elaboración del vino es una danza entre ciencia y poesía.Cada decisión —cuándo vendimiar, cómo fermentar, cuánto criar— deja una huella indeleble en el alma del vino.Comprender este viaje permite a los futuros sommeliers no solo servir un vino, sino interpretarlo y transmitir su historia.Porque en cada botella hay un fragmento de tierra, un soplo de tiempo y la huella de las manos que lo crearon.
 ''',
       ],
     ),
     4: TemaContent(
       contenido: [
-     
         '''Introducción: Los tintos, alma y fuerza del vino
 
 El vino tinto es, sin duda, la columna vertebral del mundo del vino. Representa intensidad, estructura, complejidad y, sobre todo, carácter.Su color profundo, sus taninos firmes y su riqueza aromática lo convierten en una experiencia que trasciende el simple gusto: es una conversación entre la tierra, el tiempo y el paladar.
@@ -259,7 +258,6 @@ El aprendizaje fundamental es entender que, detrás de cada vino tinto, hay una 
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-     
         '''El color del vino tinto proviene de la piel de la uva, no del jugo
 
 Esta es una de las curiosidades más reveladoras para los futuros someliers.El zumo de la mayoría de las uvas, incluso las tintas, es incoloro o ligeramente dorado.El color del vino tinto proviene de los pigmentos naturales llamados antocianos, que se encuentran en la piel de la uva.
@@ -270,9 +268,8 @@ Dato técnico:En variedades como Cabernet Sauvignon o Syrah, los pigmentos son i
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: Miles Davis – “Blue in Green”\n🍷 Vino sugerido: Cabernet Sauvignon Reserva\n🍽 Maridaje: Entrecot a la parrilla o tabla de quesos curados.',
-        ),
-     
+          reverso: '🎶 Música sugerida: Miles Davis – “Blue in Green”\n\n🍷 Vino sugerido: Cabernet Sauvignon Reserva\n\n🍽 Maridaje: Entrecot a la parrilla o tabla de quesos curados.',
+        ),     
         '''Enseñanza práctica
 
 El servicio correcto del vino tinto es esencial para apreciar su riqueza. Cada detalle —temperatura, copa, aireación y maridaje— influye directamente en la experiencia sensorial.
@@ -333,7 +330,6 @@ Zonas destacadas:
 
 Maridaje ideal:
 • Carnes rojas asadas, cordero, platos de caza o estofados con reducción de vino.
-
 
 Merlot – La suavidad elegante
 
@@ -408,7 +404,6 @@ Zonas destacadas:
 Maridaje ideal:
 • Carnes a la parrilla, costillas de ternera, empanadas criollas o quesos curados.
 
-
 Garnacha (Grenache) – La expresividad mediterránea
 
 Es una de las variedades más antiguas y extendidas de España.Originaria del noreste (Aragón y Cataluña), se ha adaptado perfectamente al clima cálido y seco del Mediterráneo. Es la base de grandes vinos en Campo de Borja, Cariñena, Calatayud, Priorat y Navarra.
@@ -424,6 +419,7 @@ Perfil aromático:
 •	Notas especiadas: pimienta, regaliz.
 •	En zonas cálidas: toques de hierbas mediterráneas, higo y mora.
 •	En vinos viejos o de viñas altas: toques minerales y balsámicos.
+
 Maridaje ideal:
 •	Perfecta con guisos de cordero, embutidos, paellas de carne, platos de caza menor o quesos semicurados.
 
@@ -449,15 +445,13 @@ Maridaje ideal:
         FichaTema(
           anverso: 'CONCLUSIÓN',
           reverso: '“El vino tinto no se bebe… se conversa.”',
-        ),
-     
+        ),     
         '''Cada vino tinto es una voz distinta en el coro de la tierra.Al aprender a escucharlo, el futuro sommelier se convierte en intérprete del paisaje, del clima y de la mano del hombre.Su cuerpo refleja la madurez del fruto; su carácter, la intención del enólogo; su alma, el paso del tiempo.
 ''',
       ],
     ),
     5: TemaContent(
       contenido: [
-     
         '''Introducción: Refrescantes, luminosos y ligeros
 
 El vino blanco es sinónimo de luz, frescura y equilibrio.Representa la cara más delicada del mundo del vino: aromas vibrantes, texturas suaves y una acidez que despierta el paladar.A diferencia de los tintos, los vinos blancos no buscan fuerza o taninos, sino pureza, frescor y expresión aromática.
@@ -472,7 +466,6 @@ Lección esencial: el vino blanco no es “más simple” que el tinto; es simpl
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-     
         '''Curiosidad: Algunos blancos envejecen en barrica, logrando aromas a vainilla y miel
 
 Aunque la mayoría de los vinos blancos se disfrutan jóvenes, existen estilos que pasan por madera, igual que los tintos.En estos casos, el vino gana textura, complejidad y notas aromáticas terciarias.
@@ -485,9 +478,8 @@ Dato técnico: en muchos vinos blancos con crianza, la fermentación y el reposo
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: Bossa Nova – “The Girl from Ipanema”\n🍷 Vino sugerido: Sauvignon Blanc joven.\n🍽 Maridaje: Ceviche o camarones al ajillo.',
-        ),
-     
+          reverso: '🎶 Música sugerida: Bossa Nova – “The Girl from Ipanema”\n\n🍷 Vino sugerido: Sauvignon Blanc joven.\n\n🍽 Maridaje: Ceviche o camarones al ajillo.',
+        ),  
         '''Enseñanza práctica
 
 Temperatura de servicio
@@ -513,12 +505,12 @@ Combinaciones clásicas:
 
 Regla dorada: la acidez del vino debe igualar o superar la frescura del plato para lograr armonía.
 
-
 Variedades destacadas
 
 El vino blanco es la expresión más luminosa de la vid. A diferencia de los tintos, donde la fuerza proviene del tanino y la estructura, en los blancos reina la pureza, la acidez y la precisión aromática.Cada variedad blanca cuenta una historia distinta: algunas nacen junto al mar y saben a sal, otras crecen en tierras cálidas y evocan frutas maduras y miel.Conocerlas es esencial para cualquier sommelier o amante del vino, ya que cada cepa exige un tipo de servicio, maridaje y conservación diferentes.
 
 A continuación, exploraremos las seis variedades blancas más influyentes y representativas del mundo y de España, desde la versatilidad universal del Chardonnay hasta la sencillez tradicional del Airén.
+
 
 1. Chardonnay – La Reina de la Versatilidad
 
@@ -532,6 +524,7 @@ Aromas: manzana, pera, piña, mantequilla, pan tostado, vainilla.Zonas destacada
 
 El Chardonnay enseña al alumno a entender la influencia del clima y la madera: en él se puede estudiar toda la alquimia del vino blanco.
 
+
 2. Sauvignon Blanc – La Frescura Verde
 
 El Sauvignon Blanc es el vino blanco de los amantes de la frescura, la vivacidad y los aromas herbales.Originario del Valle del Loira (Francia), su nombre proviene de sauvage (“salvaje”), en alusión a su carácter vibrante y punzante.
@@ -543,6 +536,7 @@ Su frescor lo convierte en un vino ideal para el aperitivo, o para acompañar pl
 Aromas: lima, pomelo, hierba recién cortada, maracuyá, grosella verde.Zonas destacadas: Valle del Loira, Nueva Zelanda, Chile, Rueda.Maridaje: ceviche, sushi, mariscos, quesos de cabra, ensaladas con vinagreta.
 
 El Sauvignon Blanc enseña la importancia de la acidez y la intensidad aromática: un vino que vibra y despierta los sentidos.
+
 
 3. Albariño – El Orgullo Gallego
 
@@ -556,6 +550,7 @@ Aromas: melocotón, albaricoque, cítricos, flores blancas, sal marina.Zonas des
 
 El Albariño enseña a degustar la mineralidad: un vino que sabe a viento, roca y mar.
 
+
 4. Verdejo – La Joya de Rueda
 
 El Verdejo es una uva autóctona de Castilla y León, especialmente vinculada a la Denominación de Origen Rueda.Durante siglos fue un vino rústico y oxidativo, pero hoy se ha convertido en símbolo de modernidad y calidad.
@@ -568,6 +563,7 @@ Aromas: hinojo, manzana verde, melón, almendra amarga.Zonas destacadas: Rueda, 
  
 El Verdejo enseña equilibrio: ni ligero ni pesado, combina la vivacidad de un joven con la profundidad de un vino de guarda.
 
+
 5. Godello – Elegancia Mineral
 
 El Godello es una de las joyas enológicas más elegantes del norte de España.Procede del Bierzo, Valdeorras y Ribeira Sacra, regiones donde el terreno pizarroso y el clima atlántico crean vinos de una pureza y textura inconfundibles.
@@ -579,6 +575,7 @@ Su estilo combina mineralidad, cremosidad y frescura, convirtiéndolo en un vino
 Aromas: pera, manzana, flores blancas, miel, pan tostado.Zonas destacadas: Valdeorras, Ribeira Sacra, Bierzo.Maridaje: pescados al horno, platos con mantequilla o crema, risottos, vieiras gratinadas.
 
 El Godello enseña la sutileza y el equilibrio entre mineralidad y textura: un blanco con alma de vino tinto.
+
 
 6. Airén – Tradición y Sencillez
 
@@ -596,15 +593,13 @@ Chardonnay aporta cuerpo; Sauvignon Blanc, frescura; Albariño, salinidad; Verde
         FichaTema(
           anverso: 'CONCLUSIÓN',
           reverso: '“Un buen blanco es como el verano: ligero, brillante y fugaz.”',
-        ),
-     
+        ),     
         '''El vino blanco nos enseña a valorar la sencillez bien lograda, la pureza de la fruta y la precisión del clima.Mientras el vino tinto conversa con la tierra, el blanco lo hace con el aire y la luz.Su frescura no es debilidad, sino una forma distinta de elegancia.
 ''',
       ],
     ),
     6: TemaContent(
       contenido: [
-     
         '''Introducción: El punto medio entre la intensidad del tinto y la frescura del blanco
 
 El vino rosado es el equilibrio hecho líquido.Combina la estructura ligera de un tinto con la frescura y vivacidad de un blanco, creando una experiencia versátil, elegante y moderna.
@@ -619,7 +614,6 @@ El rosado enseña el arte del equilibrio: la delicadeza de un blanco con el alma
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-     
         '''Curiosidad: Su color rosado se logra dejando la piel de la uva en contacto con el jugo solo unas horas
 
 El secreto del color del vino rosado está en la maceración breve de los hollejos (pieles) con el mosto.Mientras que los vinos tintos fermentan durante días con la piel, el rosado sólo la mantiene en contacto durante 2 a 24 horas, dependiendo de la intensidad de color deseada.
@@ -635,9 +629,8 @@ Dato técnico: los vinos rosados, al igual que los blancos, deben conservar su f
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: Norah Jones – “Come Away With Me”\n🍷 Vino sugerido: Rosado de Garnacha joven.\n🍽 Maridaje: Ensalada mediterránea o pizza blanca.',
+          reverso: '🎶 Música sugerida: Norah Jones – “Come Away With Me”\n\n🍷 Vino sugerido: Rosado de Garnacha joven.\n\n🍽 Maridaje: Ensalada mediterránea o pizza blanca.',
         ),
-     
         '''Enseñanza práctica
 
 Temperatura de servicio
@@ -699,14 +692,12 @@ El rosado de Pinot Noir enseña que la elegancia no necesita intensidad, solo ar
           anverso: 'CONCLUSIÓN',
           reverso: '“El rosado no elige bandos: conquista a todos los paladares.”',
         ),
-     
         '''El vino rosado es el vino del equilibrio y la alegría.Aúna la fruta del tinto con la ligereza del blanco, creando un punto de encuentro entre ambos mundos.Su versatilidad lo hace imprescindible en la formación de todo sommelier: enseña color, tiempo, temperatura y armonía.
 ''',
       ],
     ),
     7: TemaContent(
       contenido: [
-     
         '''Introducción: Cada burbuja es una pequeña fiesta
 
 Pocas cosas despiertan tanta emoción como el sonido de un corcho al salir o el brillo de un vino espumoso en la copa.El vino espumoso representa celebración, elegancia y alegría, pero también técnica, precisión y arte enológico.
@@ -723,7 +714,6 @@ El vino espumoso no solo se bebe: se escucha, se observa y se siente.
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-     
         '''Curiosidad: Dom Perignon no inventó el champagne… ¡pero ayudó a perfeccionarlo!
 
 Durante siglos, el fenómeno de las burbujas fue un misterio.En el siglo XVII, los vinos de la región de Champagne (Francia) sufrían fermentaciones espontáneas en primavera, lo que hacía que algunos corchos saltaran por la presión.
@@ -736,9 +726,8 @@ Fun fact: una botella de champagne puede contener hasta 49 millones de burbujas.
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Classical Remix – Vivaldi Lounge”\n🍷 Vino sugerido: Cava Brut Nature\n🍽 Maridaje: Ostras o tartar de salmón.',
+          reverso: '🎶 Música sugerida: “Classical Remix – Vivaldi Lounge”\n\n🍷 Vino sugerido: Cava Brut Nature\n\n🍽 Maridaje: Ostras o tartar de salmón.',
         ),
-     
         '''Enseñanza práctica. Tipos principales de vinos espumosos
 
 1.	Champagne (Francia)El más prestigioso y complejo. Se elabora en la región de Champagne mediante el método tradicional, con segunda fermentación en botella y un largo envejecimiento sobre lías.
@@ -789,7 +778,6 @@ Un buen espumoso es el compañero perfecto para toda una comida, no solo para br
           anverso: 'CONCLUSIÓN',
           reverso: '“Cada burbuja es un aplauso pequeño que celebra la vida.”',
         ),
-     
         '''El vino espumoso es la unión perfecta entre ciencia y arte.Sus burbujas nacen del control minucioso de una segunda fermentación, pero el resultado final es pura emoción.
 Desde el Cava español —orgullo de nuestra tierra— hasta el Champagne francés o el Prosecco italiano, todos comparten una misma esencia: alegrar los sentidos y elevar los momentos.
 ''',
@@ -797,7 +785,6 @@ Desde el Cava español —orgullo de nuestra tierra— hasta el Champagne franc�
     ),
     8: TemaContent(
       contenido: [
-     
         '''Introducción: El broche de oro de la mesa
 
 Los vinos dulces y generosos representan el arte del tiempo, la paciencia y la concentración del sabor.Son el último acto de una gran comida, el punto de equilibrio entre placer, aroma y dulzura.
@@ -817,7 +804,6 @@ En el universo del vino, los dulces y generosos son los guardianes del tiempo y 
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-
         '''Curiosidad: El sistema de criaderas y soleras
 
 En Jerez de la Frontera, cuna de los vinos generosos españoles, se utiliza un sistema de envejecimiento único en el mundo: las criaderas y soleras.
@@ -832,9 +818,8 @@ El vino de Jerez no envejece por años… envejece por generaciones.
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: Paco de Lucía – “Entre Dos Aguas”\n🍷 Vino sugerido: Pedro Ximénez (PX)\n🍽 Maridaje: Brownie o queso azul.',
+          reverso: '🎶 Música sugerida: Paco de Lucía – “Entre Dos Aguas”\n\n🍷 Vino sugerido: Pedro Ximénez (PX)\n\n🍽 Maridaje: Brownie o queso azul.',
         ),
-       
         '''Enseñanza práctica
 
 Tipos principales de vinos dulces y generosos
@@ -876,7 +861,6 @@ Los vinos generosos de Jerez pueden ser secos o dulces, pero siempre intensos y 
 
 El Jerez es una sinfonía entre aire, madera y tiempo.
 
-
 Temperatura de servicio
 
 La temperatura es esencial para resaltar los aromas y el equilibrio del dulzor:
@@ -884,7 +868,6 @@ La temperatura es esencial para resaltar los aromas y el equilibrio del dulzor:
 •	Vinos más densos o licorosos (PX, Oporto, Jerez): 12–14 °C
 
 Servir demasiado frío adormece los aromas; demasiado caliente los hace empalagosos.
-
 
 Tipo de copa
 
@@ -897,21 +880,18 @@ El secreto del maridaje con vinos dulces es el contraste o la armonía de intens
 •	Postres de chocolate o caramelo: armonía por similitud.
 •	Frutas ácidas o exóticas: equilibran la densidad del vino.
 
-
 Regla de oro: el vino debe ser siempre más dulce que el postre.
 ''',
         FichaTema(
           anverso: 'CONCLUSIÓN',
           reverso: '“Los vinos dulces son el postre de los dioses… y el secreto de los mortales felices.”',
         ),
-       
         '''Los vinos dulces y generosos son mucho más que un final de comida: son una experiencia emocional.Hablan de paciencia, de tradición y de placer contenido.Cada sorbo es una historia: del sol que secó las uvas, del tonel que las guardó y del tiempo que las transformó.
 ''',
       ],
     ),
     9: TemaContent(
       contenido: [
-       
         '''Introducción: Catar no es beber, es descubrir
 
 Catar un vino no consiste en beberlo, sino en analizarlo con los sentidos para comprender su origen, su estilo y su calidad.Cada vino encierra una historia: la del clima que lo vio nacer, el suelo donde creció la vid, la mano del viticultor y las decisiones del enólogo.El catador, con atención y sensibilidad, traduce esa historia en sensaciones.
@@ -931,7 +911,6 @@ Catar es aprender a mirar, oler y saborear con intención.
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-       
         '''Curiosidad: El secreto de los profesionales
 
 Una de las curiosidades más llamativas del mundo de la cata es que los catadores profesionales no tragan el vino durante las pruebas.Lo prueban, analizan su textura y sabor, y luego lo escupen en un recipiente especial llamado escupidera.
@@ -944,9 +923,8 @@ El catador sabio conserva la mente lúcida y el paladar despierto.
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Clair de Lune” – Claude Debussy\n🍷 Vino sugerido: Tinto joven o blanco afrutado\n🍽 Maridaje: Frutos secos o pan artesanal neutro.',
+          reverso: '🎶 Música sugerida: “Clair de Lune” – Claude Debussy\n\n🍷 Vino sugerido: Tinto joven o blanco afrutado\n\n🍽 Maridaje: Frutos secos o pan artesanal neutro.',
         ),
-       
         '''Enseñanza práctica: Los tres pasos esenciales
 
 Catar un vino es una exploración guiada por tres fases: vista, olfato y gusto.Cada una revela una parte distinta de su identidad.Siguiendo este método, podrás analizar cualquier vino con precisión y elegancia.
@@ -1066,14 +1044,12 @@ No necesitas nacer con “buen paladar” para aprender: solo atención, curiosi
           anverso: 'CONCLUSIÓN',
           reverso: '“Catar es escuchar lo que el vino tiene que decir, sin interrumpirlo.”',
         ),
-      
         '''La cata es un viaje interior, una conversación entre el vino y quien lo prueba.Con práctica, paciencia y curiosidad, el catador aprende a reconocer matices que pasan inadvertidos a los demás.Catar no es cuestión de tener un paladar extraordinario, sino de educar la atención y memorizar sensaciones.
 ''',
       ],
     ),
     10: TemaContent(
       contenido: [
-      
         '''Introducción: El poder de un grado
 
 La temperatura del vino es tan importante como la uva, la crianza o la guarda.Un solo grado de diferencia puede alterar completamente aromas, sabores, cuerpo y percepción del alcohol.
@@ -1086,7 +1062,6 @@ Servir un vino a la temperatura adecuada resalta su expresión auténtica, tanto
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: el impacto sensorial
 
 •	Los blancos demasiado fríos (menos de 6–7°C) pierden intensidad aromática y se sienten planos.
@@ -1098,9 +1073,8 @@ La temperatura controla la velocidad de volatilización de los compuestos aromá
  ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Cold Little Heart” – Michael Kiwanuka\n🍷 Vino sugerido: prueba el mismo vino a dos temperaturas distintas (por ejemplo, Chardonnay joven a 8 °C-12 °C).\n🍽 Maridaje sugerido: Queso curado para tintos cálidos y fruta fresca o ceviche para blancos fríos.',
+          reverso: '🎶 Música sugerida: “Cold Little Heart” – Michael Kiwanuka\n\n🍷 Vino sugerido: prueba el mismo vino a dos temperaturas distintas (por ejemplo, Chardonnay joven a 8°C-12°C).\n\n🍽 Maridaje sugerido: Queso curado para tintos cálidos y fruta fresca o ceviche para blancos fríos.',
         ),
-      
         '''Enseñanza práctica: Guía básica por estilos
 
 Para facilitar la práctica y la recomendación profesional, aquí tienes una tabla orientativa de temperaturas ideales según el tipo de vino:
@@ -1143,7 +1117,6 @@ Consejos prácticos
           anverso: 'CONCLUSIÓN',
           reverso: '“Un vino fuera de temperatura es como una canción desafinada.”',
         ),
-      
         '''La temperatura no es un detalle menor: es el control del escenario donde el vino actúa.
 1.	Sirviendo correctamente, potenciamos aromas, sabor y textura.
 2.	Sirviendo mal, podemos apagar un vino excelente o hacer que uno mediocre parezca desequilibrado.
@@ -1152,7 +1125,6 @@ Consejos prácticos
     ),
     11: TemaContent(
       contenido: [
-      
         '''Introducción: La magia de la forma
 
 La copa no es solo un recipiente: es una extensión del vino, capaz de modificar aromas, sabores, temperatura y percepción del momento.
@@ -1166,7 +1138,6 @@ Elegir la copa correcta es como elegir la varita de un mago: cambia la experienc
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: el borde marca el sabor
 
 El borde de la copa determina dónde entra el vino en la boca y qué receptores perciben primero:
@@ -1177,9 +1148,8 @@ Esto significa que un mismo vino puede sentirse distinto según la copa que uses
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Experience – Ludovico Einaudi”\n🍷 Actividad: prueba el mismo vino en dos copas distintas (ej. Chardonnay en copa ancha vs. estrecha).\n🍽 Maridaje sugerido: chocolate negro o frutos secos. Esto ayuda a percibir cómo la copa afecta la integración del sabor con la comida.',
+          reverso: '🎶 Música sugerida: “Experience – Ludovico Einaudi”\n\n🍷 Actividad: prueba el mismo vino en dos copas distintas (ej. Chardonnay en copa ancha vs. estrecha).\n\n🍽 Maridaje sugerido: chocolate negro o frutos secos. Esto ayuda a percibir cómo la copa afecta la integración del sabor con la comida.',
         ),
-      
         '''Enseñanza práctica: Copas por tipo de vino
 
 1. Tintos – copa grande tipo Bordeaux
@@ -1213,7 +1183,6 @@ Esto significa que un mismo vino puede sentirse distinto según la copa que uses
           anverso: 'CONCLUSIÓN',
           reverso: '“La copa correcta convierte un buen vino en una experiencia memorable.”',
         ),
-      
         '''•	Elegir la copa adecuada maximiza aromas y sabores, controla la temperatura y mejora la percepción del vino.
 •	Sirviendo en la copa correcta, incluso un vino sencillo se percibe más equilibrado y placentero.
 •	Los profesionales siempre tienen varias copas a mano y ajustan según tipo de vino, ocasión y estilo de servicio.
@@ -1222,7 +1191,6 @@ Esto significa que un mismo vino puede sentirse distinto según la copa que uses
     ),
     12: TemaContent(
       contenido: [
-      
         '''Introducción: Cultura líquida
 
 El vino no solo se bebe; inspira y crea. Pintores, escultores, escritores y músicos han capturado su esencia, desde lo cotidiano hasta lo divino.
@@ -1230,12 +1198,12 @@ El vino no solo se bebe; inspira y crea. Pintores, escultores, escritores y mús
 •	Cada época refleja cómo el vino se percibía: sagrado, festivo, refinado o hedonista.
 •	Observar la historia del vino en el arte nos ayuda a comprender mejor su valor cultural y emocional.
 
-El vino es un hilo invisible que une paladar y creatividad.''',
+El vino es un hilo invisible que une paladar y creatividad.
+''',
         FichaTema(
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
-        ),
-      
+        ),      
         '''Curiosidad: Dionisio, el primer influencer del vino
 
 •	En la Antigua Grecia, Dionisio era el dios del vino, la fertilidad y la fiesta.
@@ -1243,12 +1211,12 @@ El vino es un hilo invisible que une paladar y creatividad.''',
 •	Su imagen transmite placer, celebración y la importancia social del vino.
 •	El arte clásico retrata el vino como medio de unión y ritual, donde beber era compartir y celebrar.
 
-Dionisio muestra cómo el vino siempre ha sido mucho más que una bebida: es un vehículo de cultura y emoción.''',
+Dionisio muestra cómo el vino siempre ha sido mucho más que una bebida: es un vehículo de cultura y emoción.
+''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “La Primavera” – Vivaldi\n🍷 Vino sugerido: blanco fresco, ligero y aromático (Albariño o Sauvignon Blanc joven).\n🍽 Maridaje: uvas frescas, quesos suaves, frutos secos delicados.',
-        ),
-      
+          reverso: '🎶 Música sugerida: “La Primavera” – Vivaldi\n\n🍷 Vino sugerido: blanco fresco, ligero y aromático (Albariño o Sauvignon Blanc joven).\n\n🍽 Maridaje: uvas frescas, quesos suaves, frutos secos delicados.',
+        ),      
         '''Enseñanza práctica: El vino a través del tiempo
 
 1. Arte clásico
@@ -1275,7 +1243,6 @@ Cada época revela cómo cambian los valores sociales y emocionales del vino.
           anverso: 'CONCLUSIÓN',
           reverso: '“El arte pinta lo que el vino hace sentir.”',
         ),
-      
         '''•	Observar cómo aparece el vino en la historia del arte nos ayuda a comprender su dimensión cultural y emocional.
 •	El vino es inspiración líquida: conecta personas, sentidos y creatividad.
 •	Disfrutar un vino con conciencia histórica y sensorial es aprender a beber cultura.
@@ -1284,7 +1251,6 @@ Cada época revela cómo cambian los valores sociales y emocionales del vino.
     ),
     13: TemaContent(
       contenido: [
-      
         '''Introducción: El dúo perfecto
 
 El maridaje es el arte de combinar un vino con un alimento de manera que ambos se realcen, como un dúo musical donde cada instrumento brilla sin opacar al otro.
@@ -1297,7 +1263,6 @@ Maridar bien no es una regla rígida: es entender cómo cada sabor interactúa y
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: Historia del maridaje
 
 •	El primer maridaje registrado data de hace más de 2.000 años: vino con queso.
@@ -1308,9 +1273,8 @@ El vino ha acompañado la historia del hombre, convirtiéndose en un compañero 
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Come Away With Me” – Norah Jones\n🍷 Reto: elige tu vino favorito y combínalo con 3 alimentos distintos.\n🍽 Ejemplo: Chardonnay joven con sushi, Cabernet Sauvignon con chocolate negro,  o Garnacha rosada con ensalada.',
+          reverso: '🎶 Música sugerida: “Come Away With Me” – Norah Jones\n\n🍷 Reto: elige tu vino favorito y combínalo con 3 alimentos distintos.\n\n🍽 Ejemplo: Chardonnay joven con sushi, Cabernet Sauvignon con chocolate negro,  o Garnacha rosada con ensalada.',
         ),
-      
         '''Enseñanza práctica: Reglas básicas para acertar
 
 1. Blancos
@@ -1340,7 +1304,6 @@ El maridaje no es solo ciencia, también es sensibilidad y experimentación.
           anverso: 'CONCLUSIÓN',
           reverso: '“Un buen maridaje no se explica… se saborea.”',
         ),
-      
         '''•	Maridar es jugar con sabores, texturas y aromas para crear armonía.
 •	Cada combinación ofrece una experiencia única y personal, donde el vino y la comida se realzan mutuamente.
 •	La práctica constante, la curiosidad y la sensibilidad son clave para dominar el arte del maridaje.
@@ -1349,7 +1312,6 @@ El maridaje no es solo ciencia, también es sensibilidad y experimentación.
     ),
     14: TemaContent(
       contenido: [
-      
         '''Introducción: La música transforma la experiencia
 
 La forma en que percibimos un vino no depende solo de su aroma o sabor: la música puede alterar su percepción, afectando cómo valoramos cuerpo, acidez y dulzor.
@@ -1363,7 +1325,6 @@ Vino y música no solo se disfrutan, se sienten juntos.
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: ciencia y percepción
 
 •	Experimento: participantes cataban vinos mientras escuchaban música clásica, rock o silencio.
@@ -1374,9 +1335,8 @@ El cerebro integra estímulos sensoriales: el oído modifica la experiencia gust
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Playlist sugerida: “Wine & Chill Sessions”\n🍷 Actividad: elige un vino (por ejemplo, un Pinot Noir) y pruébalo con dos géneros musicales distintos: jazz y rock.\n🍽 Maridaje opcional: frutos secos o quesos suaves para no interferir con la percepción de los aromas y texturas.',
+          reverso: '🎶 Playlist sugerida: “Wine & Chill Sessions”\n\n🍷 Actividad: elige un vino (por ejemplo, un Pinot Noir) y pruébalo con dos géneros musicales distintos: jazz y rock.\n\n🍽 Maridaje opcional: frutos secos o quesos suaves para no interferir con la percepción de los aromas y texturas.',
         ),
-      
         '''Enseñanza práctica: Guía de armonías
 
 1. Jazz suave
@@ -1403,7 +1363,6 @@ El cerebro integra estímulos sensoriales: el oído modifica la experiencia gust
           anverso: 'CONCLUSIÓN',
           reverso: '“El vino entra por la boca… pero la música lo hace bailar.”',
         ),
-      
         '''•	La armonía entre vino y música es una herramienta para mejorar la experiencia multisensorial.
 •	Conocer estas combinaciones permite potenciar emociones, aromas y sensaciones, haciendo de cada cata un evento único.
 •	Practicar con diferentes géneros y estilos de vino desarrolla sensibilidad, creatividad y disfrute consciente.
@@ -1412,7 +1371,6 @@ El cerebro integra estímulos sensoriales: el oído modifica la experiencia gust
     ),
     15: TemaContent(
       contenido: [
-      
         '''Introducción: Viajar a través del vino
 
 Recorrer rutas del vino es viajar con todos los sentidos: conocer sabores, aromas, paisajes, culturas y tradiciones en cada región vitivinícola.
@@ -1420,12 +1378,12 @@ Recorrer rutas del vino es viajar con todos los sentidos: conocer sabores, aroma
 •	Explorar una ruta del vino es también aprender historia, gastronomía y patrimonio cultural.
 •	Viajar con la copa en la mano permite experimentar la relación entre el entorno, el clima y el vino.
 
-El vino es un pasaporte para descubrir el mundo.''',
+El vino es un pasaporte para descubrir el mundo.
+''',
         FichaTema(
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad:  Rutas del vino oficiales
 
 •	Existen más de 70 rutas del vino reconocidas oficialmente en todo el mundo.
@@ -1435,9 +1393,8 @@ El vino es un pasaporte para descubrir el mundo.''',
 Viajar por el vino es como leer un libro de historia con aroma y sabor.''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Volare” – Gipsy Kings\n🍷 Actividad: elige un vino típico de la región que más te atraiga (ej. Malbec de Mendoza, Albariño de Galicia, Chianti de Toscana).\n🍽 Maridaje sugerido: platos típicos de la región seleccionada para experimentar la armonía completa.',
+          reverso: '🎶 Música sugerida: “Volare” – Gipsy Kings\n\n🍷 Actividad: elige un vino típico de la región que más te atraiga (ej. Malbec de Mendoza, Albariño de Galicia, Chianti de Toscana).\n\n🍽 Maridaje sugerido: platos típicos de la región seleccionada para experimentar la armonía completa.',
         ),
-      
         '''Enseñanza práctica: Destinos imperdibles
 
 Tip del sumiller viajero: Cada región refleja terroir, clima y cultura local, aprendiendo esto se entiende por qué el mismo tipo de uva tiene perfiles distintos según su origen.
@@ -1516,7 +1473,6 @@ Tip del sumiller viajero: Cada región refleja terroir, clima y cultura local, a
           anverso: 'CONCLUSIÓN',
           reverso: '“Quien viaja y bebe vino, vive dos veces.”',
         ),
-      
         '''•	Explorar rutas del vino es una experiencia educativa, cultural y sensorial completa.
 •	Aprender sobre variedades, terroir y gastronomía en su contexto real amplía la comprensión del vino y su disfrute.
 •	Cada región visitada es una lección viva de historia, clima y pasión vinícola.
@@ -1525,7 +1481,6 @@ Tip del sumiller viajero: Cada región refleja terroir, clima y cultura local, a
     ),
     16: TemaContent(
       contenido: [
-      
         '''Introducción: El vino une
 
 El vino ha sido un hilo conductor de la humanidad desde tiempos antiguos:
@@ -1533,12 +1488,12 @@ El vino ha sido un hilo conductor de la humanidad desde tiempos antiguos:
 •	Más allá del sabor, el vino crea conexiones emocionales y sociales, fomenta la conversación y refuerza la complicidad entre quienes lo disfrutan.
 •	Cada cultura tiene su manera de ritualizar el vino, pero todas coinciden en un principio: el vino es un símbolo de unión y disfrute compartido.
 
-Más que beber, el vino es un acto de encuentro.''',
+Más que beber, el vino es un acto de encuentro.
+''',
         FichaTema(
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad:  Historia del brindis
 
 •	En la Antigua Roma, el brindis tenía un propósito práctico: demostrar que el vino no estaba envenenado.
@@ -1546,12 +1501,12 @@ Más que beber, el vino es un acto de encuentro.''',
 •	Con el tiempo, el gesto pasó a ser un símbolo de amistad, respeto y buena voluntad.
 •	Hoy, el brindis mantiene la esencia de compartir y celebrar, incluso en reuniones informales.
 
-Un simple choque de copas es mucho más que sonido: es confianza y comunión.''',
+Un simple choque de copas es mucho más que sonido: es confianza y comunión.
+''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “What a Wonderful World – Louis Armstrong”\n🍷 Actividad: organiza un mini brindis con 3 amigos.\n1. Elegid un vino según el tipo de encuentro (blanco fresco, rosado o espumoso).\n2. Observad la copa, olfatead los aromas y tomad un sorbo lento.\n3. Realizad el brindis con contacto visual y compartid un recuerdo o anécdota mientras bebéis.',
-        ),
-      
+          reverso: '🎶 Música sugerida: “What a Wonderful World – Louis Armstrong”\n\n🍷 Actividad: organiza un mini brindis con 3 amigos.\n\n1. Elegid un vino según el tipo de encuentro (blanco fresco, rosado o espumoso).\n2. Observad la copa, olfatead los aromas y tomad un sorbo lento.\n3. Realizad el brindis con contacto visual y compartid un recuerdo o anécdota mientras bebéis.',
+        ),      
         '''Enseñanza práctica: Claves del ritual moderno
 
 1. Elegir el vino adecuado para la ocasión
@@ -1577,7 +1532,6 @@ Un simple choque de copas es mucho más que sonido: es confianza y comunión.'''
           anverso: 'CONCLUSIÓN',
           reverso: '“El vino sabe mejor cuando se comparte… y se recuerda.”',
         ),
-      
         '''•	El vino es mucho más que sabor: es un instrumento de cultura, emoción y ritual.
 •	Aprender a usarlo en contextos sociales desarrolla sensibilidad, respeto y disfrute consciente.
 •	Cada brindis, cada sorbo compartido, refuerza vínculos y deja recuerdos duraderos.
@@ -1586,7 +1540,6 @@ Un simple choque de copas es mucho más que sonido: es confianza y comunión.'''
     ),
     17: TemaContent(
       contenido: [
-      
         '''Introducción: La etiqueta como guía
 
 La etiqueta de un vino es mucho más que un adorno: es una información esencial que permite conocer la historia del vino antes de abrir la botella.
@@ -1600,7 +1553,6 @@ Interpretar una etiqueta es como leer una carta escrita con aromas, tiempo y tie
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: La historia de la etiqueta
 
 •	La primera etiqueta moderna apareció en el siglo XVIII, para identificar los vinos en la exportación.
@@ -1615,9 +1567,8 @@ Leer una etiqueta correctamente nos permite anticipar la experiencia de degustac
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “La Vie en Rose – Édith Piaf”\n🍷 Actividad: toma 3 botellas distintas y analiza sus etiquetas:\n1. Identifica la denominación de origen y añada.\n2. Reconoce la variedad de uva y bodega.\n3. Compara grado alcohólico y notas complementarias.',
+          reverso: '🎶 Música sugerida: “La Vie en Rose – Édith Piaf”\n\n🍷 Actividad: toma 3 botellas distintas y analiza sus etiquetas:\n1. Identifica la denominación de origen y añada.\n2. Reconoce la variedad de uva y bodega.\n3. Compara grado alcohólico y notas complementarias.',
         ),
-      
         '''Enseñanza práctica: Desglosando la etiqueta
 
 1. Denominación de origen
@@ -1651,8 +1602,7 @@ Leer una etiqueta correctamente nos permite anticipar la experiencia de degustac
         FichaTema(
           anverso: 'CONCLUSIÓN',
           reverso: '“Cada etiqueta es una carta de amor escrita por el viñedo.”',
-        ),
-      
+        ),      
         '''•	Leer etiquetas correctamente ayuda a elegir mejor, maridar mejor y disfrutar más.
 •	La información es tu guía para entender el vino antes de probarlo.
 •	Dominar la lectura de etiquetas es un paso esencial para todo amante del vino o futuro sumiller.
@@ -1661,7 +1611,6 @@ Leer una etiqueta correctamente nos permite anticipar la experiencia de degustac
     ),
     18: TemaContent(
       contenido: [
-      
         '''Introducción: La importancia de conservar y servir
 
 El vino es un ser vivo embotellado: continúa evolucionando después de salir de la bodega.
@@ -1675,7 +1624,6 @@ Conservar y servir correctamente es un acto de respeto hacia el vino y quienes l
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: El vino y su sensibilidad
 
 •	El vino es sensible a la luz, la temperatura y el oxígeno.
@@ -1686,9 +1634,8 @@ Cada botella guarda el tiempo del viñedo, y cada gesto de conservación lo prot
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Clair de Lune – Debussy”\n🍷 Actividad: prueba un mismo vino bajo distintas condiciones de servicio:\n1. Guarda una botella en posición vertical y otra horizontal, luego compara su aroma y sabor.\n2. Prueba un vino a temperatura demasiado fría y otro a temperatura ideal.\n3. Experimenta decantando un tinto de crianza versus sirviéndolo directamente en la copa.',
+          reverso: '🎶 Música sugerida: “Clair de Lune – Debussy”\n\n🍷 Actividad: prueba un mismo vino bajo distintas condiciones de servicio:\n1. Guarda una botella en posición vertical y otra horizontal, luego compara su aroma y sabor.\n2. Prueba un vino a temperatura demasiado fría y otro a temperatura ideal.\n3. Experimenta decantando un tinto de crianza versus sirviéndolo directamente en la copa.',
         ),
-      
         '''Enseñanza práctica: Conservación y servicio
 
 1. Posición de la botella
@@ -1720,7 +1667,6 @@ Cada botella guarda el tiempo del viñedo, y cada gesto de conservación lo prot
           anverso: 'CONCLUSIÓN',
           reverso: '“Cuidar un vino es cuidar el tiempo embotellado.”',
         ),
-      
         '''•	La conservación y servicio prolongan la vida y calidad del vino.
 •	Cada detalle, desde la posición en la bodega hasta la temperatura en copa, marca la diferencia entre un vino mediocre y uno excepcional.
 •	Dominar estas técnicas es esencial para cualquier amante del vino o futuro sumiller.
@@ -1729,7 +1675,6 @@ Cada botella guarda el tiempo del viñedo, y cada gesto de conservación lo prot
     ),
     19: TemaContent(
       contenido: [
-      
         '''Introducción: La elección del vino
 
 Elegir un vino puede parecer complicado, pero con estrategias simples y conocimiento básico, se puede acertar siempre:
@@ -1743,7 +1688,6 @@ Elegir vino es anticipar placer, no adivinarlo.
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: El vino y el entorno
 
 •	En restaurantes, la temperatura y la conservación influyen en cómo se percibe el vino.
@@ -1754,9 +1698,8 @@ Un vino elegido con criterio se disfruta el doble.
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Fly Me to the Moon – Frank Sinatra”\n🍷 Actividad: Simula la elección de un vino:\n1. Escoge un plato principal de un menú ficticio.\n2. Selecciona tres opciones de vino según ocasión, maridaje y presupuesto.\n3. Justifica tu elección y, si es posible, realiza una degustación comparativa.',
+          reverso: '🎶 Música sugerida: “Fly Me to the Moon – Frank Sinatra”\n\n🍷 Actividad: Simula la elección de un vino:\n1. Escoge un plato principal de un menú ficticio.\n2. Selecciona tres opciones de vino según ocasión, maridaje y presupuesto.\n3. Justifica tu elección y, si es posible, realiza una degustación comparativa.',
         ),
-      
         '''Enseñanza práctica: Consejos para acertar
 
 1. Define la ocasión
@@ -1790,7 +1733,6 @@ Un vino elegido con criterio se disfruta el doble.
           anverso: 'CONCLUSIÓN',
           reverso: '“El mejor vino no es el más caro, sino el que se comparte.”',
         ),
-      
         '''•	Elegir un vino es anticipar placer, maridaje y conversación.
 •	La decisión correcta combina ocasión, comida, presupuesto y preferencias personales.
 •	Con práctica y conocimiento, cualquier elección puede convertirse en una experiencia memorable.
@@ -1799,7 +1741,6 @@ Un vino elegido con criterio se disfruta el doble.
     ),
     20: TemaContent(
       contenido: [
-      
         '''Introducción: Un vistazo al futuro
 
 El mundo del vino está cambiando: la sostenibilidad y la tecnología marcan la nueva era del sector vitivinícola.
@@ -1813,7 +1754,6 @@ Cada sorbo puede ser un acto consciente y responsable.
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: Tendencias sostenibles
 
 •	Los vinos ecológicos están libres de pesticidas sintéticos y fertilizantes químicos, priorizando la salud del suelo y la viña.
@@ -1825,9 +1765,8 @@ Cada etiqueta sostenible refleja un compromiso con la tierra y la calidad.
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Earth Song – Michael Jackson”\n🍷 Actividad: Prueba vinos sostenibles y compara con vinos convencionales:\n1. Degusta un vino ecológico y un vino tradicional del mismo varietal.\n2. Evalúa aroma, sabor y sensación en boca.\n3. Reflexiona sobre cómo las prácticas sostenibles influyen en la frescura, expresividad y textura del vino.',
+          reverso: '🎶 Música sugerida: “Earth Song – Michael Jackson”\n\n🍷 Actividad: Prueba vinos sostenibles y compara con vinos convencionales:\n1. Degusta un vino ecológico y un vino tradicional del mismo varietal.\n2. Evalúa aroma, sabor y sensación en boca.\n3. Reflexiona sobre cómo las prácticas sostenibles influyen en la frescura, expresividad y textura del vino.',
         ),
-      
         '''Enseñanza práctica: Tipos de vinos sostenibles
 
 1. Vinos ecológicos
@@ -1855,7 +1794,6 @@ Cada etiqueta sostenible refleja un compromiso con la tierra y la calidad.
           anverso: 'CONCLUSIÓN',
           reverso: '“El futuro del vino se cultiva con respeto y se brinda con conciencia.”',
         ),
-      
         '''•	La sostenibilidad y la tecnología garantizan vinos de calidad, responsables con el entorno y aptos para todos.
 •	Conocer y elegir vinos ecológicos, veganos o biodinámicos refuerza la conciencia del consumidor y del profesional del vino.
 •	El vino del futuro no solo se bebe: se protege, se cuida y se comparte con conciencia.
@@ -1864,7 +1802,6 @@ Cada etiqueta sostenible refleja un compromiso con la tierra y la calidad.
     ),
     21: TemaContent(
       contenido: [
-      
         '''Introducción: El placer de tener tu propia bodega
 
 Tener una bodega personal no solo es guardar vino, es crear una experiencia y un patrimonio líquido.
@@ -1878,7 +1815,6 @@ Una bodega personal es un refugio de aromas, recuerdos y conocimiento.
           anverso: 'FICHAANVERSO',
           reverso: 'FICHAREVERSO',
         ),
-      
         '''Curiosidad: Historia de las bodegas domésticas
 
 •	Las bodegas en casa surgen de la pasión y la cultura del vino, no solo del lujo.
@@ -1889,9 +1825,8 @@ Cada botella cuenta una historia y se convierte en un tesoro cuando se cuida cor
 ''',
         FichaTema(
           anverso: 'EXPERIENCIA\nSENSORIAL',
-          reverso: '🎶 Música sugerida: “Autumn Leaves – Miles Davis”\n🍷 Actividad: Diseña tu bodega ideal:\n1. Determina cuántas botellas deseas almacenar y su distribución por tipo.\n2. Decide la ubicación según temperatura, luz y humedad.\n3. Planifica la rotación de botellas para consumo a corto y largo plazo.\n4.Haz un pequeño registro con notas sobre cada vino: añada, bodega, estilo y maridaje recomendado.',
+          reverso: '🎶 Música sugerida: “Autumn Leaves – Miles Davis”\n\n🍷 Actividad: Diseña tu bodega ideal:\n1. Determina cuántas botellas deseas almacenar y su distribución por tipo.\n2. Decide la ubicación según temperatura, luz y humedad.\n3. Planifica la rotación de botellas para consumo a corto y largo plazo.\n4.Haz un pequeño registro con notas sobre cada vino: añada, bodega, estilo y maridaje recomendado.',
         ),
-      
         '''Enseñanza práctica: Organización y conservación
 
 1. Espacio y temperatura
@@ -1921,7 +1856,6 @@ Cada botella cuenta una historia y se convierte en un tesoro cuando se cuida cor
           anverso: 'CONCLUSIÓN',
           reverso: '“Una bodega es un diario de recuerdos líquidos.”',
         ),
-      
         '''•	La creación de una bodega personal es un acto de pasión, planificación y conocimiento.
 •	Cada botella, bien conservada y organizada, cuenta una historia que puede disfrutarse años después.
 •	Dominar la conservación, rotación y registro convierte tu bodega en un espacio profesional y un legado sensorial.
@@ -1954,7 +1888,6 @@ Menos de 18 correctas:
         '''CONSEJOS PARA EL ÉXITO:
 
 • Revisa los contenidos de todos los temas
-• Practica con las fichas giratorias
 • Confía en tu conocimiento adquirido
 • Lee cada pregunta con atención
 • No te precipites, tienes tiempo suficiente
@@ -1971,7 +1904,7 @@ Menos de 18 correctas:
     return temas[numero];
   }
 
-  static TemaContent getTemaPorDefecto(int numero) {
+  static TemaContent getTemaPorDefecto(int numero) { // Contenido por defecto para temas en desarrollo
     return TemaContent(
       contenido: [
         '''Contenido del tema $numero próximamente disponible.

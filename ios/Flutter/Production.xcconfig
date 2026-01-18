@@ -1,0 +1,4 @@
+#include "Generated.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = com.example.mySecretWine
+FLUTTER_TARGET = lib/main_production.dart

@@ -362,27 +362,28 @@ class _HomePageState extends State<HomePage> { // Estado de la página principal
 
   // Función para alternar la música de fondo
   Future<void> _toggleMusic() async {
+    // Cambiar el estado inmediatamente para feedback visual instantáneo
+    final newState = !isMusicPlaying;
+    setState(() {
+      isMusicPlaying = newState;
+    });
+
     try {
-      if (isMusicPlaying) {
-        await widget.audioPlayer.pause();
-        setState(() {
-          isMusicPlaying = false;
-        });
-      } else {
+      if (newState) {
+        // Activar música
         await widget.audioPlayer.setSource(AssetSource('audio/background.mp3'));
         await widget.audioPlayer.setReleaseMode(ReleaseMode.loop);
         await widget.audioPlayer.resume();
-        setState(() {
-          isMusicPlaying = true;
-        });
+      } else {
+        // Pausar música
+        await widget.audioPlayer.pause();
       }
     } catch (e) {
-      // Error al cambiar el estado de la música - mostrar información
+      // Error al cambiar el estado de la música - revertir estado
       debugPrint('Error con la música en home: $e');
-      // Resetear el estado en caso de error
       if (mounted) {
         setState(() {
-          isMusicPlaying = false;
+          isMusicPlaying = !newState; // Revertir al estado anterior
         });
         // Mostrar mensaje al usuario
         ScaffoldMessenger.of(context).showSnackBar(
@@ -1073,34 +1074,30 @@ class _HomePageState extends State<HomePage> { // Estado de la página principal
                               context: context,
                               barrierColor: const Color.fromRGBO(0, 0, 0, 0.8),
                               builder: (BuildContext context) {
-                                return StatefulBuilder(
-                                  builder: (context, setDialogState) {
-                                    return AnimatedPadding(
-                                      duration:
-                                          const Duration(milliseconds: 250),
-                                      curve: Curves.easeOut,
-                                      padding: EdgeInsets.only(
-                                        left: 24,
-                                        right: 24,
-                                        top: 24,
-                                        bottom: 24 +
-                                            MediaQuery.viewInsetsOf(context)
-                                                .bottom,
-                                      ),
-                                      child: LayoutBuilder(
-                                        builder: (context, constraints) {
-                                          return Center(
-                                            child: ConstrainedBox(
+                                return MediaQuery.removeViewInsets(
+                                  context: context,
+                                  removeBottom: true,
+                                  child: StatefulBuilder(
+                                    builder: (context, setDialogState) {
+                                      return Padding(
+                                        padding: const EdgeInsets.all(24),
+                                        child: LayoutBuilder(
+                                          builder: (context, constraints) {
+                                            return Center(
+                                              child: ConstrainedBox(
                                               constraints: BoxConstraints(
                                                 maxWidth: 520,
                                                 maxHeight:
                                                     constraints.maxHeight,
                                               ),
                                               child: Dialog(
-                                                insetPadding: EdgeInsets.zero,
+                                                insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                                                 backgroundColor:
                                                     Colors.transparent,
                                                 child: Container(
+                                                  constraints: BoxConstraints(
+                                                    maxHeight: MediaQuery.of(context).size.height * 0.85,
+                                                  ),
                                                   decoration: BoxDecoration(
                                                     color:
                                                         _getBackgroundColor(),
@@ -1290,6 +1287,8 @@ class _HomePageState extends State<HomePage> { // Estado de la página principal
                                                                   setDialogState),
                                                           obscureText:
                                                               !isPasswordVisible,
+                                                          keyboardType:
+                                                              TextInputType.text,
                                                           autocorrect: false,
                                                           enableSuggestions:
                                                               false,
@@ -1494,8 +1493,9 @@ class _HomePageState extends State<HomePage> { // Estado de la página principal
                                           );
                                         },
                                       ),
-                                    );
-                                  },
+                                      );
+                                    },
+                                  ),
                                 );
                               },
                             );

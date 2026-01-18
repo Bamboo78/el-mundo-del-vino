@@ -862,7 +862,7 @@ class TestPorTema {
     return preguntasPorTema[numeroTema] ?? _getPreguntasGenericas(numeroTema);
   }
   
-  static List<PreguntaTest> _getPreguntasGenericas(int numeroTema) {
+  static List<PreguntaTest> _getPreguntasGenericas(int numeroTema) { // Preguntas genéricas para temas no definidos
     return [
       PreguntaTest(
         pregunta: '¿Cuál es el tema principal de esta lección?',

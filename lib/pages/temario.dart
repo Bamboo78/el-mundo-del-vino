@@ -7,6 +7,7 @@ import 'tema_detalle.dart';
 import 'cataguiadafinal.dart';
 import '../widgets/wine_glass_svg.dart';
 import '../main.dart';
+import '../flavors.dart';
 
 class TemarioPage extends StatefulWidget {
   final AudioPlayer audioPlayer;
@@ -34,6 +35,7 @@ class _TemarioPageState extends State<TemarioPage>
   Map<int, String> glassStates =
       {}; // Estados de las copas por tema: empty, half, full
   bool pruebaFinalAprobada = false; // Estado de si se aprobó la Última Prueba
+  bool _cataGuiadaJustUnlocked = false; // Si la Cata Guiada acaba de desbloquearse
   int? _newlyUnlockedTheme; // Tema recién desbloqueado para animación
   int?
       _pendingUnlockTheme; // Tema pendiente de desbloquear al volver a la pantalla
@@ -68,7 +70,7 @@ class _TemarioPageState extends State<TemarioPage>
   ];
 
   @override
-  void initState() {
+  void initState() { // Inicialización del estado
     super.initState();
 
     // Inicializar controladores de animación
@@ -128,7 +130,7 @@ class _TemarioPageState extends State<TemarioPage>
     // para evitar que se abra automáticamente al entrar en esta pantalla.
   }
 
-  void _startEntryAnimations() {
+  void _startEntryAnimations() { // Iniciar animaciones de entrada
     _fadeController.forward();
     Future.delayed(const Duration(milliseconds: 200), () {
       _slideController.forward();
@@ -136,18 +138,25 @@ class _TemarioPageState extends State<TemarioPage>
   }
 
   @override
-  void dispose() {
+  void dispose() { // Liberar recursos de controladores de animación
     _fadeController.dispose();
     _slideController.dispose();
     _pulseController.dispose();
     super.dispose();
   }
 
-  // Cargar temas desbloqueados desde SharedPreferences
-  Future<void> _loadUnlockedThemes() async {
+  Future<void> _loadUnlockedThemes() async { // Cargar temas desbloqueados desde SharedPreferences
     if (widget.isGuestMode) {
       setState(() {
         unlockedThemes = {11, 13, 19};
+      });
+      return;
+    }
+
+    // Si el flavor es desarrollador, desbloquear todos los temas
+    if (FlavorConfig.isInitialized && FlavorConfig.instance.allThemesUnlocked) {
+      setState(() {
+        unlockedThemes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22};
       });
       return;
     }
@@ -157,12 +166,10 @@ class _TemarioPageState extends State<TemarioPage>
     setState(() {
       unlockedThemes = unlockedList.map((e) => int.tryParse(e) ?? 1).toSet();
       unlockedThemes.add(1); // Asegurar que tema 1 siempre esté desbloqueado
-      unlockedThemes.add(22); // Desbloquear tema 22 para desarrollo
     });
   }
 
-  // Cargar estados de copas desde SharedPreferences
-  Future<void> _loadGlassStates() async {
+  Future<void> _loadGlassStates() async { // Cargar estados de copas desde SharedPreferences
     if (widget.isGuestMode) {
       setState(() {
         for (int i = 1; i <= 22; i++) {
@@ -183,22 +190,39 @@ class _TemarioPageState extends State<TemarioPage>
     });
   }
 
-  // Cargar estado de la Última Prueba desde SharedPreferences
-  Future<void> _loadPruebaFinalState() async {
+  
+  Future<void> _loadPruebaFinalState() async { // Cargar estado de la Última Prueba desde SharedPreferences
     if (widget.isGuestMode) {
       setState(() {
         pruebaFinalAprobada = false;
+        _cataGuiadaJustUnlocked = false;
       });
       return;
     }
 
     final prefs = await SharedPreferences.getInstance();
+    final wasApproved = pruebaFinalAprobada; // Guardar estado anterior
+    final isNowApproved = prefs.getBool('prueba_final_aprobada') ?? false;
+    
     setState(() {
-      pruebaFinalAprobada = prefs.getBool('prueba_final_aprobada') ?? false;
+      pruebaFinalAprobada = isNowApproved;
+      // Si acaba de aprobarse (antes no, ahora sí), activar animación
+      if (!wasApproved && isNowApproved) {
+        _cataGuiadaJustUnlocked = true;
+        // Iniciar animación de pulso
+        _pulseController.reset();
+        _pulseController.forward().then((_) {
+          if (mounted) {
+            setState(() {
+              _cataGuiadaJustUnlocked = false;
+            });
+          }
+        });
+      }
     });
   }
 
-  Future<void> _toggleMusic() async {
+  Future<void> _toggleMusic() async { // Alternar reproducción de música de fondo
     try {
       if (isMusicPlaying) {
         await widget.audioPlayer.pause();
@@ -243,7 +267,7 @@ class _TemarioPageState extends State<TemarioPage>
       globalThemeNotifier.value ? Colors.white : Colors.black;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { // Construcción de la pantalla del temario
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, Object? result) {
@@ -799,118 +823,7 @@ class _TemarioPageState extends State<TemarioPage>
                   Padding(
                     // Botón CATA GUIADA FINAL - bloqueado hasta aprobar Última Prueba
                     padding: const EdgeInsets.all(16.0),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 800),
-                      curve: Curves.easeInOut,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        gradient: pruebaFinalAprobada
-                            ? const LinearGradient(
-                                colors: [Colors.orange, Colors.purple],
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.topCenter,
-                              )
-                            : LinearGradient(
-                                colors: [
-                                  _getBackgroundColor(),
-                                  _getBackgroundColor()
-                                ],
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.topCenter,
-                              ),
-                        border: pruebaFinalAprobada
-                            ? Border.all(color: Colors.transparent, width: 0)
-                            : Border.all(color: _getBorderColor(), width: 1),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: const EdgeInsets.all(2),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: _getBackgroundColor(),
-                          borderRadius: BorderRadius.circular(9),
-                        ),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            if (pruebaFinalAprobada) {
-                              Navigator.push(
-                                context,
-                                _createSmoothRoute(const FelicidadesPage()),
-                              );
-                            } else {
-                              _mostrarDialogoContactoBloqueado();
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: _getBackgroundColor(),
-                            foregroundColor: _getTextColor(),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 16, horizontal: 30),
-                          ),
-                          child: Row(
-                            children: [
-                              pruebaFinalAprobada
-                                  ? const WineGlassSvgGradient(
-                                      state: WineGlassState.full,
-                                      size: 32,
-                                    )
-                                  : const WineGlassSvgGradient(
-                                      state: WineGlassState.empty,
-                                      size: 32,
-                                    ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'Cata guiada final',
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                        color: _getTextColor(),
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      pruebaFinalAprobada
-                                          ? 'Del análisis al disfrute'
-                                          : 'Antes tendrás que aprobar todo.',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: pruebaFinalAprobada
-                                            ? FontWeight.bold
-                                            : FontWeight.bold,
-                                        color: globalThemeNotifier.value
-                                            ? const Color.fromARGB(
-                                                255, 255, 255, 255)
-                                            : const Color.fromARGB(
-                                                255, 0, 0, 0),
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              pruebaFinalAprobada
-                                  ? const WineGlassSvgGradient(
-                                      state: WineGlassState.full,
-                                      size: 32,
-                                    )
-                                  : const WineGlassSvgGradient(
-                                      state: WineGlassState.empty,
-                                      size: 32,
-                                    ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
+                    child: _buildCataGuiadaButton(),
                   ),
                 ],
               ),
@@ -921,7 +834,159 @@ class _TemarioPageState extends State<TemarioPage>
     );
   }
 
-  Widget _buildTemarioItem(BuildContext context, String title) {
+  Widget _buildCataGuiadaButton() { // Botón de la Cata Guiada Final
+    Widget content = AnimatedContainer(
+      duration: const Duration(milliseconds: 800),
+      curve: Curves.easeInOut,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        gradient: pruebaFinalAprobada
+            ? const LinearGradient(
+                colors: [Colors.orange, Colors.purple],
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+              )
+            : LinearGradient(
+                colors: [
+                  _getBackgroundColor(),
+                  _getBackgroundColor()
+                ],
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+              ),
+        border: pruebaFinalAprobada
+            ? Border.all(color: Colors.transparent, width: 0)
+            : Border.all(color: _getBorderColor(), width: 1),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      padding: const EdgeInsets.all(2),
+      child: Container(
+        decoration: BoxDecoration(
+          color: _getBackgroundColor(),
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: ElevatedButton(
+          onPressed: () {
+            if (pruebaFinalAprobada) {
+              Navigator.push(
+                context,
+                _createSmoothRoute(const FelicidadesPage()),
+              );
+            } else {
+              _mostrarDialogoContactoBloqueado();
+            }
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: _getBackgroundColor(),
+            foregroundColor: _getTextColor(),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(
+                vertical: 16, horizontal: 30),
+          ),
+          child: Row(
+            children: [
+              pruebaFinalAprobada
+                  ? const WineGlassSvgGradient(
+                      state: WineGlassState.full,
+                      size: 32,
+                    )
+                  : const WineGlassSvgGradient(
+                      state: WineGlassState.empty,
+                      size: 32,
+                    ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Cata guiada final',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: _getTextColor(),
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      pruebaFinalAprobada
+                          ? 'Del análisis al disfrute'
+                          : 'Antes tendrás que aprobar todo.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: pruebaFinalAprobada
+                            ? FontWeight.bold
+                            : FontWeight.bold,
+                        color: globalThemeNotifier.value
+                            ? const Color.fromARGB(
+                                255, 255, 255, 255)
+                            : const Color.fromARGB(
+                                255, 0, 0, 0),
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              pruebaFinalAprobada
+                  ? const WineGlassSvgGradient(
+                      state: WineGlassState.full,
+                      size: 32,
+                    )
+                  : const WineGlassSvgGradient(
+                      state: WineGlassState.empty,
+                      size: 32,
+                    ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (_cataGuiadaJustUnlocked && pruebaFinalAprobada) {
+      return Stack(
+        children: [
+          Positioned.fill(
+            child: AnimatedBuilder(
+              animation: _pulseAnimation,
+              builder: (context, child) {
+                return Container(
+                  margin: const EdgeInsets.symmetric(vertical: 0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.orange
+                            .withValues(alpha: 0.5 * _pulseAnimation.value),
+                        blurRadius: 4 + (8 * _pulseAnimation.value),
+                        spreadRadius: 0 + (2 * _pulseAnimation.value),
+                      ),
+                      BoxShadow(
+                        color: Colors.purple
+                            .withValues(alpha: 0.5 * _pulseAnimation.value),
+                        blurRadius: 4 + (8 * _pulseAnimation.value),
+                        spreadRadius: 0 + (2 * _pulseAnimation.value),
+                      )
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          content,
+        ],
+      );
+    }
+
+    return content;
+  }
+
+  Widget _buildTemarioItem(BuildContext context, String title) { // Construcción de cada ítem del temario
     int temaNumber;
     if (title.startsWith('Última prueba')) {
       temaNumber = 22;
@@ -1106,7 +1171,7 @@ class _TemarioPageState extends State<TemarioPage>
     return content;
   }
 
-  String _extractTemaNumber(String title) {
+  String _extractTemaNumber(String title) { // Extraer número del tema del título
     if (title.startsWith('Última prueba')) {
       return '22';
     }
@@ -1120,7 +1185,7 @@ class _TemarioPageState extends State<TemarioPage>
     return '1';
   }
 
-  String _extractTemaTitle(String title) {
+  String _extractTemaTitle(String title) { // Extraer título del tema del título completo
     if (title.startsWith('Última prueba')) {
       return 'Última Prueba';
     }
@@ -1131,13 +1196,13 @@ class _TemarioPageState extends State<TemarioPage>
     return title.split('\n').first.trim();
   }
 
-  bool _isTemaUnlocked(int temaNumber) {
+  bool _isTemaUnlocked(int temaNumber) { // Verificar si un tema está desbloqueado
     // Verificar si el tema está en el conjunto de temas desbloqueados
     return unlockedThemes.contains(temaNumber);
   }
 
-  // Método para desbloquear el siguiente tema cuando se complete un test
-  Future<void> _unlockNextTheme(int completedThemeNumber) async {
+  
+  Future<void> _unlockNextTheme(int completedThemeNumber) async { // Método para desbloquear el siguiente tema cuando se complete un test
     if (widget.isGuestMode) return;
 
     final prefs = await SharedPreferences.getInstance();
@@ -1162,8 +1227,7 @@ class _TemarioPageState extends State<TemarioPage>
     }
   }
 
-  // Aplicar el desbloqueo pendiente con animación
-  void _applyPendingUnlock() {
+  void _applyPendingUnlock() { // Aplicar el desbloqueo pendiente con animación
     if (_pendingUnlockTheme != null) {
       int themeToUnlock = _pendingUnlockTheme!;
 
@@ -1187,7 +1251,7 @@ class _TemarioPageState extends State<TemarioPage>
     }
   }
 
-  Widget _getWineGlassIcon(int temaNumber) {
+  Widget _getWineGlassIcon(int temaNumber) { // Obtener el icono de copa de vino según el estado del tema
     String state = glassStates[temaNumber] ?? 'empty';
 
     switch (state) {
@@ -1213,7 +1277,7 @@ class _TemarioPageState extends State<TemarioPage>
     }
   }
 
-  void _showLockedThemeDialog(BuildContext context, int temaNumber) {
+  void _showLockedThemeDialog(BuildContext context, int temaNumber) { // Mostrar diálogo cuando un tema está bloqueado
     _showDialogWithFade(
       context: context,
       barrierColor: const Color.fromRGBO(0, 0, 0, 0.8),
@@ -1248,7 +1312,7 @@ class _TemarioPageState extends State<TemarioPage>
                   textAlign: TextAlign.center,
                 ),
                 Text(
-                  'Para poder acceder al contenido debes finalizar el tema ${temaNumber - 1} anterior',
+                  'Para poder acceder al contenido debes finalizar el tema anterior',
                   style: TextStyle(color: _getTextColor(), fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
@@ -1299,7 +1363,7 @@ class _TemarioPageState extends State<TemarioPage>
     );
   }
 
-  void _mostrarDialogoContactoBloqueado() {
+  void _mostrarDialogoContactoBloqueado() { // Mostrar diálogo cuando la Última Prueba no está aprobada
     _showDialogWithFade(
       context: context,
       barrierColor: const Color.fromRGBO(0, 0, 0, 0.8),
@@ -1385,8 +1449,7 @@ class _TemarioPageState extends State<TemarioPage>
     );
   }
 
-  // Mostrar diálogo de confirmación para cerrar la aplicación
-  void _showExitConfirmationDialog() {
+  void _showExitConfirmationDialog() { //Mostrar diálogo de confirmación para cerrar la aplicación
     _showDialogWithFade(
       context: context,
       barrierColor: const Color.fromRGBO(0, 0, 0, 0.8),
@@ -1505,7 +1568,7 @@ class _TemarioPageState extends State<TemarioPage>
     );
   }
 
-  Route<T> _createSmoothRoute<T extends Object?>(Widget page) {
+  Route<T> _createSmoothRoute<T extends Object?>(Widget page) { // Crear ruta con transición suave
     // Función para crear transiciones suaves entre páginas
     return PageRouteBuilder<T>(
       pageBuilder: (context, animation, secondaryAnimation) => page,
@@ -1533,8 +1596,8 @@ class _TemarioPageState extends State<TemarioPage>
     );
   }
 
-  // Función helper para showDialog con transición de fade
-  Future<T?> _showDialogWithFade<T>({
+  
+  Future<T?> _showDialogWithFade<T>({ // Mostrar diálogo con efecto de desvanecimiento
     required BuildContext context,
     required WidgetBuilder builder,
     Color? barrierColor,
